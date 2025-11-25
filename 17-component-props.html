@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17 - Props en Componentes</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Pasando Datos (Props)</h2>
+        <blog-post titulo="Mi viaje con Vue"></blog-post>
+        <blog-post titulo="Blogging con Vue"></blog-post>
+        <blog-post titulo="Por qué Vue es divertido"></blog-post>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        const app = createApp({})
+
+        app.component('blog-post', {
+            props: ['titulo'],
+            template: `
+                <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                    <h3>{{ titulo }}</h3>
+                    <p>Contenido del post...</p>
+                </div>
+            `
+        })
+
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

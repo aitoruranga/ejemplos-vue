@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 - v-model Radio</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Radio Buttons</h2>
+        <input type="radio" id="uno" value="Uno" v-model="elegido">
+        <label for="uno">Uno</label>
+        <br>
+        <input type="radio" id="dos" value="Dos" v-model="elegido">
+        <label for="dos">Dos</label>
+
+        <p>Elegido: {{ elegido }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    elegido: 'Uno'
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

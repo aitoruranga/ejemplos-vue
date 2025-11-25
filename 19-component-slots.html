@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19 - Slots en Componentes</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Distribución de Contenido (Slots)</h2>
+
+        <alerta-box>
+            Hubo un error.
+        </alerta-box>
+
+        <alerta-box>
+            <strong>¡Atención!</strong> Tu cuenta ha sido actualizada.
+        </alerta-box>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        const app = createApp({})
+
+        app.component('alerta-box', {
+            template: `
+                <div style="background-color: #f8d7da; color: #721c24; padding: 10px; border: 1px solid #f5c6cb; border-radius: 5px; margin-bottom: 10px;">
+                    <strong>Error:</strong>
+                    <slot></slot>
+                </div>
+            `
+        })
+
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

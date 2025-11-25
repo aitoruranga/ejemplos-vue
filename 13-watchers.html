@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>13 - Watchers</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Watchers (Observadores)</h2>
+        <p>Haz una pregunta de sí/no:</p>
+        <input v-model="pregunta">
+        <p>{{ respuesta }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    pregunta: '',
+                    respuesta: 'Las preguntas suelen terminar con un signo de interrogación. ;-)'
+                }
+            },
+            watch: {
+                // cada vez que la pregunta cambie, esta función será ejecutada
+                pregunta(nuevaPregunta, viejaPregunta) {
+                    if (nuevaPregunta.includes('?')) {
+                        this.respuesta = 'Pensando...'
+                        setTimeout(() => {
+                            this.respuesta = Math.random() > 0.5 ? '¡Sí!' : '¡No!'
+                        }, 1000)
+                    } else {
+                        this.respuesta = 'Esperando signo de interrogación...'
+                    }
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

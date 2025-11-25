@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>20 - Ciclo de Vida</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Ciclo de Vida (Lifecycle Hooks)</h2>
+        <p>Abre la consola del navegador para ver los mensajes.</p>
+        <p v-if="cargando">Cargando datos...</p>
+        <p v-else>Datos cargados: {{ datos }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    datos: null,
+                    cargando: true
+                }
+            },
+            created() {
+                console.log('Componente creado (created)')
+            },
+            mounted() {
+                console.log('Componente montado (mounted)')
+                // Simulamos una llamada a API
+                setTimeout(() => {
+                    this.datos = '¡Hola desde el servidor simulado!'
+                    this.cargando = false
+                }, 2000)
+            },
+            updated() {
+                console.log('Componente actualizado (updated)')
+            },
+            unmounted() {
+                console.log('Componente desmontado (unmounted)')
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

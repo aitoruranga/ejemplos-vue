@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18 - Emits en Componentes</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Escuchando Eventos (Emits)</h2>
+        <div :style="{ fontSize: tamanoFuente + 'em' }">
+            <blog-post v-for="post in posts" :key="post.id" :titulo="post.titulo"
+                @agrandar-texto="tamanoFuente += 0.1"></blog-post>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        const app = createApp({
+            data() {
+                return {
+                    posts: [
+                        { id: 1, titulo: 'Mi viaje con Vue' },
+                        { id: 2, titulo: 'Blogging con Vue' },
+                        { id: 3, titulo: 'Por qué Vue es divertido' }
+                    ],
+                    tamanoFuente: 1
+                }
+            }
+        })
+
+        app.component('blog-post', {
+            props: ['titulo'],
+            emits: ['agrandar-texto'],
+            template: `
+                <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                    <h3>{{ titulo }}</h3>
+                    <button @click="$emit('agrandar-texto')">
+                        Agrandar texto
+                    </button>
+                </div>
+            `
+        })
+
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>08 - v-model Texto</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Binding Bidireccional (v-model)</h2>
+        <input v-model="mensaje" placeholder="Escribe algo aquí">
+        <p>Mensaje escrito: {{ mensaje }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    mensaje: ''
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

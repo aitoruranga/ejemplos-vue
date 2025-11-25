@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>07 - Eventos (v-on)</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Manejo de Eventos</h2>
+        <p>Contador: {{ contador }}</p>
+
+        <!-- v-on:click se puede abreviar como @click -->
+        <button v-on:click="incrementar">Incrementar</button>
+        <button @click="decrementar">Decrementar</button>
+        <button @click="resetear">Resetear</button>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    contador: 0
+                }
+            },
+            methods: {
+                incrementar() {
+                    this.contador++
+                },
+                decrementar() {
+                    this.contador--
+                },
+                resetear() {
+                    this.contador = 0
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

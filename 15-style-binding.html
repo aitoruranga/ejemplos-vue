@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 - Binding de Estilos</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Binding de Estilos en Línea</h2>
+        <div :style="{ color: colorActivo, fontSize: tamanoFuente + 'px' }">
+            Texto con estilo dinámico
+        </div>
+
+        <br>
+        <label>Color: <input v-model="colorActivo"></label>
+        <br>
+        <label>Tamaño: <input type="number" v-model="tamanoFuente"></label>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    colorActivo: 'blue',
+                    tamanoFuente: 20
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

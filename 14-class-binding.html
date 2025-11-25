@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 - Binding de Clases</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .activo {
+            color: green;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            background-color: #fdd;
+        }
+
+        .caja {
+            padding: 10px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Binding de Clases CSS</h2>
+        <div class="caja" :class="{ activo: esActivo, error: tieneError }">
+            Contenido de la caja
+        </div>
+
+        <br>
+        <button @click="esActivo = !esActivo">Alternar Activo</button>
+        <button @click="tieneError = !tieneError">Alternar Error</button>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    esActivo: true,
+                    tieneError: false
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

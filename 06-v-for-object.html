@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>06 - v-for Objeto</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Iterar sobre un Objeto</h2>
+        <ul>
+            <!-- (valor, clave, indice) -->
+            <li v-for="(valor, clave, index) in usuario" :key="clave">
+                {{ index }}. <strong>{{ clave }}:</strong> {{ valor }}
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    usuario: {
+                        nombre: 'Aitor',
+                        edad: 30,
+                        profesion: 'Desarrollador',
+                        ciudad: 'Bilbao'
+                    }
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

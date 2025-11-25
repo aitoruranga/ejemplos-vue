@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16 - Componente Básico</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Componentes</h2>
+        <!-- Usando el componente -->
+        <mi-componente></mi-componente>
+        <mi-componente></mi-componente>
+        <mi-componente></mi-componente>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        const app = createApp({})
+
+        // Definición del componente global
+        app.component('mi-componente', {
+            data() {
+                return {
+                    conteo: 0
+                }
+            },
+            template: `
+                <button @click="conteo++">
+                    Me has hecho click {{ conteo }} veces
+                </button>
+                <br><br>
+            `
+        })
+
+        app.mount('#app')
+    </script>
+</body>
+
+</html>

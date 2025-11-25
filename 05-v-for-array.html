@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05 - v-for Array</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Lista de Frutas (v-for)</h2>
+        <ul>
+            <li v-for="(fruta, index) in frutas" :key="index">
+                {{ index + 1 }}. {{ fruta }}
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    frutas: ['Manzana', 'Banana', 'Cereza', 'Durazno']
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

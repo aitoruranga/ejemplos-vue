@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02 - v-bind</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .imagen-estilo {
+            width: 200px;
+            border: 2px solid #333;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Enlace de atributos (v-bind)</h2>
+        <!-- v-bind:src se puede abreviar como :src -->
+        <img v-bind:src="urlImagen" :alt="descripcion" :title="titulo" class="imagen-estilo">
+        <br><br>
+        <a :href="enlace">Visitar Vue.js</a>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    urlImagen: 'https://vuejs.org/images/logo.png',
+                    descripcion: 'Logo de Vue.js',
+                    titulo: 'Este es el logo oficial',
+                    enlace: 'https://vuejs.org'
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

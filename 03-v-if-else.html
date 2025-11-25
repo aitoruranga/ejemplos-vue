@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03 - v-if / v-else</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Condicionales (v-if)</h2>
+        <button @click="toggleLogin">
+            {{ logueado ? 'Cerrar Sesión' : 'Iniciar Sesión' }}
+        </button>
+
+        <p v-if="logueado">¡Bienvenido de nuevo, usuario!</p>
+        <p v-else>Por favor, inicia sesión para ver el contenido.</p>
+
+        <hr>
+
+        <p>Calificación: {{ nota }}</p>
+        <p v-if="nota >= 9">¡Excelente!</p>
+        <p v-else-if="nota >= 5">Aprobado</p>
+        <p v-else>Reprobado</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    logueado: false,
+                    nota: 7
+                }
+            },
+            methods: {
+                toggleLogin() {
+                    this.logueado = !this.logueado
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

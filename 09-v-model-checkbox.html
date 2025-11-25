@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>09 - v-model Checkbox</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Checkbox Simple</h2>
+        <input type="checkbox" id="checkbox" v-model="checked">
+        <label for="checkbox">{{ checked }}</label>
+
+        <hr>
+
+        <h2>Checkbox Múltiple (Array)</h2>
+        <input type="checkbox" id="jack" value="Jack" v-model="nombres">
+        <label for="jack">Jack</label>
+
+        <input type="checkbox" id="john" value="John" v-model="nombres">
+        <label for="john">John</label>
+
+        <input type="checkbox" id="mike" value="Mike" v-model="nombres">
+        <label for="mike">Mike</label>
+
+        <p>Nombres seleccionados: {{ nombres }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    checked: false,
+                    nombres: []
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

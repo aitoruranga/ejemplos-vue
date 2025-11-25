@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>11 - v-model Select</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Select Dropdown</h2>
+        <select v-model="seleccionado">
+            <option disabled value="">Por favor seleccione uno</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+        <p>Seleccionado: {{ seleccionado }}</p>
+
+        <hr>
+
+        <h2>Select Múltiple</h2>
+        <select v-model="seleccionados" multiple>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+        <p>Seleccionados: {{ seleccionados }}</p>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    seleccionado: '',
+                    seleccionados: []
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04 - v-show</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .caja {
+            width: 100px;
+            height: 100px;
+            background-color: lightblue;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <h2>Visibilidad (v-show)</h2>
+        <p>A diferencia de v-if, v-show solo cambia el CSS display.</p>
+
+        <button @click="visible = !visible">Alternar Visibilidad</button>
+
+        <div v-show="visible" class="caja">
+            Hola
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue
+
+        createApp({
+            data() {
+                return {
+                    visible: true
+                }
+            }
+        }).mount('#app')
+    </script>
+</body>
+
+</html>
